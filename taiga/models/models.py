@@ -1276,20 +1276,6 @@ class Project(InstanceResource):
         )
         return UserStory.parse(self.requester, response.json())
 
-    def get_issue_by_ref(self, ref):
-        """
-        Get a :class:`Issue` by ref.
-
-        :param ref: :class:`Issue` reference
-        """
-        response = self.requester.get(
-            "/{endpoint}/by_ref?ref={us_ref}&project={project_id}",
-            endpoint=Issue.endpoint,
-            us_ref=ref,
-            project_id=self.id,
-        )
-        return Issue.parse(self.requester, response.json())
-
     def stats(self):
         """
         Get the stats of the project
@@ -1341,18 +1327,6 @@ class Project(InstanceResource):
         warnings.warn("Deprecated! Update Taiga and use .unlike() instead", DeprecationWarning)
         self.requester.post("/{endpoint}/{id}/unstar", endpoint=self.endpoint, id=self.id)
         return self
-
-    def add_membership(self, email, role, **attrs):
-        """
-        Add a Membership to the project and returns a
-        :class:`Membership` resource.
-
-        :param email: email for :class:`Membership`
-        :param role: role for :class:`Membership`
-        :param attrs: role for :class:`Membership`
-        :param attrs: optional :class:`Membership` attributes
-        """
-        return Memberships(self.requester).create(self.id, email, role, **attrs)
 
     def list_memberships(self):
         """
@@ -1458,22 +1432,6 @@ class Project(InstanceResource):
         """
         return Milestones(self.requester).import_(self.id, name, estimated_start, estimated_finish, **attrs)
 
-    def list_milestones(self, **queryparams):
-        """
-        Get the list of :class:`Milestone` resources for the project.
-        """
-        return Milestones(self.requester).list(project=self.id, **queryparams)
-
-    def add_point(self, name, value, **attrs):
-        """
-        Add a Point to the project and returns a :class:`Point` object.
-
-        :param name: name of :class:`Point`
-        :param value: value of :class:`Point`
-        :param attrs: optional attributes for :class:`Point`
-        """
-        return Points(self.requester).create(self.id, name, value, **attrs)
-
     def list_points(self):
         """
         Get the list of :class:`Point` resources for the project.
@@ -1537,16 +1495,6 @@ class Project(InstanceResource):
         """
         return UserStoryStatuses(self.requester).list(project=self.id)
 
-    def add_issue_type(self, name, **attrs):
-        """
-        Add a Issue type to the project and returns a
-        :class:`IssueType` object.
-
-        :param name: name of :class:`IssueType`
-        :param attrs: optional attributes for :class:`IssueType`
-        """
-        return IssueTypes(self.requester).create(self.id, name, **attrs)
-
     def list_issue_types(self):
         """
         Get the list of :class:`IssueType` resources for the project.
@@ -1561,12 +1509,6 @@ class Project(InstanceResource):
         :param attrs: optional attributes for :class:`Severity`
         """
         return Severities(self.requester).create(self.id, name, **attrs)
-
-    def list_severities(self):
-        """
-        Get the list of :class:`Severity` resources for the project.
-        """
-        return Severities(self.requester).list(project=self.id)
 
     def add_role(self, name, **attrs):
         """
@@ -1591,12 +1533,6 @@ class Project(InstanceResource):
         :param attrs: optional attributes for :class:`Priority`
         """
         return Priorities(self.requester).create(self.id, name, **attrs)
-
-    def list_priorities(self):
-        """
-        Get the list of :class:`Priority` resources for the project.
-        """
-        return Priorities(self.requester).list(project=self.id)
 
     def add_issue_status(self, name, **attrs):
         """
